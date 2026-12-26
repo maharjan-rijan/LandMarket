@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getErrors } from "@/lib/api";
+import { getErrors } from "@/lib/featureApi";
 
 const NO_ERRORS = { message: "", fields: {} };
 

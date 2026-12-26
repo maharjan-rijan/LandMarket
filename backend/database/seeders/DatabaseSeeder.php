@@ -22,6 +22,7 @@ use Illuminate\Database\Seeder;
  * Safe to run again: it only removes documents it created itself (seeded = true),
  * so real accounts you registered through the app are never touched.
  *
+ * Sellers and buyers live in SellerSeeder and BuyerSeeder.
  * Every seeded account uses the password: password
  */
 class DatabaseSeeder extends Seeder
@@ -40,12 +41,14 @@ class DatabaseSeeder extends Seeder
 
         $this->wipePreviousSeed();
 
-        $admin   = $this->seedAdmin();
-        $sellers = $this->seedSellersAndStores();
-        $buyers  = $this->seedBuyers();
+        $admin = $this->seedAdmin();
+        $this->call([SellerSeeder::class, BuyerSeeder::class]);
+
+        $sellers = $this->loadSellers();
+        $buyers  = $this->loadBuyers();
         $lands   = $this->seedLands($sellers, $buyers);
 
-        $this->seedInquiries($lands, $buyers, $sellers);
+        $this->seedInquiries($lands, $buyers);
         $this->seedSaved($lands, $buyers);
         $this->seedDemands($buyers);
 
@@ -66,7 +69,7 @@ class DatabaseSeeder extends Seeder
     }
 
     /* ------------------------------------------------------------------ */
-    /* People and stores                                                   */
+    /* People                                                              */
     /* ------------------------------------------------------------------ */
 
     private function seedAdmin(): User
@@ -82,65 +85,23 @@ class DatabaseSeeder extends Seeder
     }
 
     /** @return array<string, array{user: User, store: Store}> */
-    private function seedSellersAndStores(): array
+    private function loadSellers(): array
     {
-        $defs = [
-            'himal'    => ['Dipak Himal', 'Himal Land Traders', 'Agency', 'Kathmandu', true, 2014, '+977 9800000011', 'Residential and plotting land across the valley. Every listing has its lalpurja and trace map checked before it goes live.'],
-            'patan'    => ['Sabina Tamrakar', 'Patan Plot House', 'Agency', 'Lalitpur', true, 2018, '+977 9800000012', 'Small and mid-size plots in Lalitpur, with a focus on 13 to 20 ft road access.'],
-            'gandaki'  => ['Roshan Gurung', 'Gandaki Realty', 'Agency', 'Kaski', true, 2016, '+977 9800000013', 'Hill-view and lakeside-side land around Pokhara for homes and homestays.'],
-            'sunita'   => ['Sunita Shrestha', 'Sunita Shrestha', 'Owner', 'Bhaktapur', false, 2025, '+977 9800000014', 'Selling family land in Bhaktapur directly, no agent fees.'],
-            'narayani' => ['Bikash Poudel', 'Narayani Land Co.', 'Agency', 'Chitwan', true, 2012, '+977 9800000015', 'Large plots and commercial land around Bharatpur and Ratnanagar.'],
-        ];
-
         $out = [];
-        foreach ($defs as $key => [$person, $storeName, $type, $district, $verified, $since, $phone, $about]) {
-            $user = User::create([
-                'name'     => $person,
-                'email'    => "{$key}@landmarket.test",
-                'password' => self::PASSWORD,
-                'role'     => 'seller',
-                'phone'    => $phone,
-                'seeded'   => true,
-            ]);
-
-            $store = Store::create([
-                'owner_id' => $user->id,
-                'name'     => $storeName,
-                'type'     => $type,
-                'district' => $district,
-                'phone'    => $phone,
-                'email'    => "{$key}@landmarket.test",
-                'about'    => $about,
-                'verified' => $verified,
-                'since'    => $since,
-                'seeded'   => true,
-            ]);
-
-            $out[$key] = ['user' => $user, 'store' => $store];
+        foreach (array_keys(SellerSeeder::ACCOUNTS) as $key) {
+            $user = User::where('email', "{$key}@landmarket.test")->firstOrFail();
+            $out[$key] = ['user' => $user, 'store' => Store::where('owner_id', $user->id)->firstOrFail()];
         }
 
         return $out;
     }
 
     /** @return array<string, User> */
-    private function seedBuyers(): array
+    private function loadBuyers(): array
     {
-        $defs = [
-            'ram'   => ['Ram Karki', '+977 9800000021'],
-            'mina'  => ['Mina Rai', '+977 9800000022'],
-            'anil'  => ['Anil Pandey', '+977 9800000023'],
-        ];
-
         $out = [];
-        foreach ($defs as $key => [$name, $phone]) {
-            $out[$key] = User::create([
-                'name'     => $name,
-                'email'    => "{$key}@landmarket.test",
-                'password' => self::PASSWORD,
-                'role'     => 'buyer',
-                'phone'    => $phone,
-                'seeded'   => true,
-            ]);
+        foreach (array_keys(BuyerSeeder::ACCOUNTS) as $key) {
+            $out[$key] = User::where('email', "{$key}@landmarket.test")->firstOrFail();
         }
 
         return $out;
@@ -247,7 +208,7 @@ class DatabaseSeeder extends Seeder
     /* Buyer activity                                                      */
     /* ------------------------------------------------------------------ */
 
-    private function seedInquiries(array $lands, array $buyers, array $sellers): void
+    private function seedInquiries(array $lands, array $buyers): void
     {
         // [land, buyer, status, message, days ago]
         $rows = [

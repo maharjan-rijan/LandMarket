@@ -13,6 +13,7 @@ import VendorCard from "@/components/vendor/VendorCard";
 
 export default function Vendors() {
   const { vendors } = useData();
+  const [district, setDistrict] = useState("");
   const [loc, setLoc] = useState(NO_LOCATION);
 
   // A seller (store) has a district, not a municipality, so only province and district filter here.

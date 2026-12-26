@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import api from "@/lib/api";
+import api from "@/lib/featureApi";
 
 const AuthContext = createContext(null);
 
@@ -57,7 +57,9 @@ export function AuthProvider({ children }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser, refresh }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, updateUser, refresh }}
+    >
       {children}
     </AuthContext.Provider>
   );

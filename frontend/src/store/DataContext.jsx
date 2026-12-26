@@ -1,13 +1,44 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import api, { getErrors } from "@/lib/api";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import api, { getErrors } from "@/lib/featureApi";
 import { useAuth } from "@/context/AuthContext";
 import { getUserId } from "@/lib/user";
-import { mapDemand, mapInquiry, mapLand, mapPurchase, mapStore, mapUser } from "@/lib/mappers";
-import { composeLands, refreshIsStale, sameData, upsert, without } from "@/lib/dataHelpers";
+import {
+  mapDemand,
+  mapInquiry,
+  mapLand,
+  mapPurchase,
+  mapStore,
+  mapUser,
+} from "@/lib/mappers";
+import {
+  composeLands,
+  refreshIsStale,
+  sameData,
+  upsert,
+  without,
+} from "@/lib/dataHelpers";
 
 const DataContext = createContext(null);
 
-const EMPTY = { lands: [], vendors: [], demands: [], inquiries: [], purchases: [], users: [], saved: [], summary: null, details: {} };
+const EMPTY = {
+  lands: [],
+  vendors: [],
+  demands: [],
+  inquiries: [],
+  purchases: [],
+  users: [],
+  saved: [],
+  summary: null,
+  details: {},
+};
 const DATA_KEYS = Object.keys(EMPTY).filter((k) => k !== "details");
 
 // How often the page asks for fresh data while it is open and visible. Guests are polled
@@ -29,7 +60,9 @@ async function getWithRetry(url) {
 
 function describeFailures(failed) {
   if (!failed.length) return "";
-  const list = failed.map((f) => `${f.url} (${f.status ?? "no response"})`).join(", ");
+  const list = failed
+    .map((f) => `${f.url} (${f.status ?? "no response"})`)
+    .join(", ");
   if (failed.every((f) => f.status == null)) {
     return `The API did not answer at ${api.defaults.baseURL}. Is the Laravel server running? ${list}`;
   }
@@ -79,13 +112,27 @@ export function DataProvider({ children }) {
           ["stores", "/stores"],
         ];
         if (role === "buyer") {
-          jobs.push(["saved", "/buyer/saved"], ["inquiries", "/buyer/inquiries"], ["demands", "/buyer/demands"], ["purchases", "/buyer/purchases"]);
+          jobs.push(
+            ["saved", "/buyer/saved"],
+            ["inquiries", "/buyer/inquiries"],
+            ["demands", "/buyer/demands"],
+            ["purchases", "/buyer/purchases"],
+          );
         }
         if (role === "seller") {
-          jobs.push(["myLands", "/seller/lands"], ["inquiries", "/seller/inquiries"], ["demands", "/seller/demands"], ["myStore", "/seller/store"]);
+          jobs.push(
+            ["myLands", "/seller/lands"],
+            ["inquiries", "/seller/inquiries"],
+            ["demands", "/seller/demands"],
+            ["myStore", "/seller/store"],
+          );
         }
         if (role === "admin") {
-          jobs.push(["allLands", "/admin/lands"], ["users", "/admin/users"], ["summary", "/admin/summary"]);
+          jobs.push(
+            ["allLands", "/admin/lands"],
+            ["users", "/admin/users"],
+            ["summary", "/admin/summary"],
+          );
         }
 
         // One request at a time: PHP's built-in server (php artisan serve) answers one request
@@ -133,12 +180,24 @@ export function DataProvider({ children }) {
         }
         if (data.inquiries) {
           next.inquiries = data.inquiries.map(mapInquiry);
-          lands = upsert(lands, data.inquiries.map((i) => i.land).filter(Boolean).map(mapLand));
+          lands = upsert(
+            lands,
+            data.inquiries
+              .map((i) => i.land)
+              .filter(Boolean)
+              .map(mapLand),
+          );
         }
         if (data.demands) next.demands = data.demands.map(mapDemand);
         if (data.purchases) {
           next.purchases = data.purchases.map((p) => mapPurchase(p, uid));
-          lands = upsert(lands, data.purchases.map((p) => p.land).filter(Boolean).map(mapLand));
+          lands = upsert(
+            lands,
+            data.purchases
+              .map((p) => p.land)
+              .filter(Boolean)
+              .map(mapLand),
+          );
         }
         if (data.users) next.users = data.users.map(mapUser);
         if (data.summary) next.summary = data.summary;
@@ -147,7 +206,11 @@ export function DataProvider({ children }) {
         next.vendors = vendors;
 
         // keep the ownership records already loaded; if nothing changed, change nothing
-        setState((prev) => (silent && sameData(prev, next, DATA_KEYS) ? prev : { ...next, details: prev.details }));
+        setState((prev) =>
+          silent && sameData(prev, next, DATA_KEYS)
+            ? prev
+            : { ...next, details: prev.details },
+        );
 
         if (!silent) {
           setError(describeFailures(failed));
@@ -157,7 +220,7 @@ export function DataProvider({ children }) {
         loads.current -= 1;
       }
     },
-    [role, uid]
+    [role, uid],
   );
 
   const loadRef = useRef(load);
@@ -181,7 +244,11 @@ export function DataProvider({ children }) {
     };
     // coming back to the tab, or back online: catch up straight away
     const onWake = () => {
-      if (document.visibilityState === "visible" && Date.now() - lastRefresh.current > WAKE_GAP_MS) refresh();
+      if (
+        document.visibilityState === "visible" &&
+        Date.now() - lastRefresh.current > WAKE_GAP_MS
+      )
+        refresh();
     };
 
     lastRefresh.current = Date.now();
@@ -226,7 +293,13 @@ export function DataProvider({ children }) {
     try {
       const { data } = await api.get(`/lands/${landId}`);
       const land = mapLand(data);
-      setState((s) => ({ ...s, details: { ...s.details, [land.id]: { ...s.details[land.id], ...land } } }));
+      setState((s) => ({
+        ...s,
+        details: {
+          ...s.details,
+          [land.id]: { ...s.details[land.id], ...land },
+        },
+      }));
       return land;
     } catch (err) {
       // deleted or hidden: forget what we kept, so a stale copy is not shown
@@ -242,11 +315,23 @@ export function DataProvider({ children }) {
     }
   }, []);
 
-  const lands = useMemo(() => composeLands(state.lands, state.details), [state.lands, state.details]);
+  const lands = useMemo(
+    () => composeLands(state.lands, state.details),
+    [state.lands, state.details],
+  );
 
-  const myStore = useMemo(() => state.vendors.find((v) => v.ownerId === uid) ?? null, [state.vendors, uid]);
-  const getLand = useCallback((id) => lands.find((l) => l.id === id) ?? state.details[id] ?? null, [lands, state.details]);
-  const getVendor = useCallback((id) => state.vendors.find((v) => v.id === id) ?? null, [state.vendors]);
+  const myStore = useMemo(
+    () => state.vendors.find((v) => v.ownerId === uid) ?? null,
+    [state.vendors, uid],
+  );
+  const getLand = useCallback(
+    (id) => lands.find((l) => l.id === id) ?? state.details[id] ?? null,
+    [lands, state.details],
+  );
+  const getVendor = useCallback(
+    (id) => state.vendors.find((v) => v.id === id) ?? null,
+    [state.vendors],
+  );
 
   // ---- seller ----
   const createLand = useCallback(
@@ -270,7 +355,7 @@ export function DataProvider({ children }) {
         rememberLand(land);
         return land;
       }),
-    [run, rememberLand]
+    [run, rememberLand],
   );
 
   const setLandStatus = useCallback(
@@ -285,14 +370,16 @@ export function DataProvider({ children }) {
         rememberLand(land);
         return land;
       }),
-    [run, rememberLand]
+    [run, rememberLand],
   );
 
   // Sellers delete their own listings, admins delete any
   const removeLand = useCallback(
     (id) =>
       run(async () => {
-        await api.delete(`${role === "admin" ? "/admin/lands" : "/seller/lands"}/${id}`);
+        await api.delete(
+          `${role === "admin" ? "/admin/lands" : "/seller/lands"}/${id}`,
+        );
         patch((s) => {
           const details = { ...s.details };
           delete details[id];
@@ -300,7 +387,7 @@ export function DataProvider({ children }) {
         });
         return true;
       }),
-    [run, patch, role]
+    [run, patch, role],
   );
 
   const saveStore = useCallback(
@@ -311,7 +398,7 @@ export function DataProvider({ children }) {
         patch((s) => ({ vendors: upsert(s.vendors, [store]) }));
         return store;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   const setInquiryStatus = useCallback(
@@ -322,18 +409,20 @@ export function DataProvider({ children }) {
         patch((s) => ({ inquiries: upsert(s.inquiries, [inquiry]) }));
         return inquiry;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   const replyToInquiry = useCallback(
     (id, message) =>
       run(async () => {
-        const { data } = await api.post(`/seller/inquiries/${id}/replies`, { message });
+        const { data } = await api.post(`/seller/inquiries/${id}/replies`, {
+          message,
+        });
         const inquiry = mapInquiry(data);
         patch((s) => ({ inquiries: upsert(s.inquiries, [inquiry]) }));
         return inquiry;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   // ---- buyer ----
@@ -341,26 +430,34 @@ export function DataProvider({ children }) {
     async (id) => {
       const was = state.saved.includes(id);
       // show the change straight away, undo it if the server refuses
-      patch((s) => ({ saved: was ? s.saved.filter((x) => x !== id) : [...s.saved, id] }));
+      patch((s) => ({
+        saved: was ? s.saved.filter((x) => x !== id) : [...s.saved, id],
+      }));
       const ok = await run(async () => {
         if (was) await api.delete(`/buyer/saved/${id}`);
         else await api.post(`/buyer/saved/${id}`);
         return true;
       });
-      if (!ok) patch((s) => ({ saved: was ? [...s.saved, id] : s.saved.filter((x) => x !== id) }));
+      if (!ok)
+        patch((s) => ({
+          saved: was ? [...s.saved, id] : s.saved.filter((x) => x !== id),
+        }));
     },
-    [state.saved, run, patch]
+    [state.saved, run, patch],
   );
 
   const sendInquiry = useCallback(
     ({ land, message, phone }) =>
       run(async () => {
-        const { data } = await api.post(`/lands/${land.id}/inquiries`, { message, phone: phone || undefined });
+        const { data } = await api.post(`/lands/${land.id}/inquiries`, {
+          message,
+          phone: phone || undefined,
+        });
         const inquiry = mapInquiry(data);
         patch((s) => ({ inquiries: [inquiry, ...s.inquiries] }));
         return inquiry;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   const addDemand = useCallback(
@@ -377,7 +474,7 @@ export function DataProvider({ children }) {
         patch((s) => ({ demands: [demand, ...s.demands] }));
         return demand;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   const setDemandStatus = useCallback(
@@ -388,7 +485,7 @@ export function DataProvider({ children }) {
         patch((s) => ({ demands: upsert(s.demands, [demand]) }));
         return demand;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   // Sell a bought land on: the new owner is added to its ownership record.
@@ -405,19 +502,21 @@ export function DataProvider({ children }) {
         rememberLand(land);
         return purchase;
       }),
-    [run, patch, rememberLand, uid]
+    [run, patch, rememberLand, uid],
   );
 
   // ---- admin ----
   const setUserStatus = useCallback(
     (id, status) =>
       run(async () => {
-        const { data } = await api.patch(`/admin/users/${id}/status`, { status });
+        const { data } = await api.patch(`/admin/users/${id}/status`, {
+          status,
+        });
         const u = mapUser(data);
         patch((s) => ({ users: upsert(s.users, [u]) }));
         return u;
       }),
-    [run, patch]
+    [run, patch],
   );
 
   const value = useMemo(
@@ -455,7 +554,30 @@ export function DataProvider({ children }) {
       hasSample: false,
       clearSample: () => {},
     }),
-    [state, lands, uid, loading, error, load, myStore, getLand, getVendor, fetchLand, createLand, setLandStatus, removeLand, saveStore, setInquiryStatus, replyToInquiry, toggleSaved, sendInquiry, addDemand, setDemandStatus, resellLand, setUserStatus]
+    [
+      state,
+      lands,
+      uid,
+      loading,
+      error,
+      load,
+      myStore,
+      getLand,
+      getVendor,
+      fetchLand,
+      createLand,
+      setLandStatus,
+      removeLand,
+      saveStore,
+      setInquiryStatus,
+      replyToInquiry,
+      toggleSaved,
+      sendInquiry,
+      addDemand,
+      setDemandStatus,
+      resellLand,
+      setUserStatus,
+    ],
   );
 
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;

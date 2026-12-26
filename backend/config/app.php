@@ -27,7 +27,7 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
-
+    'ledger_key' => env('LEDGER_KEY'),
     /*
     |--------------------------------------------------------------------------
     | Application Debug Mode

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { getErrors } from "@/lib/api";
+import { getErrors } from "@/lib/featureApi";
 import {
   OTP_LENGTH,
   RESEND_SECONDS,
@@ -76,18 +76,25 @@ export default function VerifyEmailDialog({ open, onClose }) {
   const general = codeError ? "" : error.message;
 
   return (
-    <Modal open={open} onClose={onClose} title={done ? "Email verified" : "Verify your email"}>
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={done ? "Email verified" : "Verify your email"}
+    >
       {done ? (
         <div className="flex flex-col gap-4">
-          <Alert type="success">Thank you. {user?.email} is now verified.</Alert>
+          <Alert type="success">
+            Thank you. {user?.email} is now verified.
+          </Alert>
           <Button onClick={onClose}>Done</Button>
         </div>
       ) : (
         <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
           {sent && (
             <p className="text-muted">
-              We sent a {OTP_LENGTH}-digit code to <strong>{maskEmail(user?.email)}</strong>.
-              It can take a minute to arrive.
+              We sent a {OTP_LENGTH}-digit code to{" "}
+              <strong>{maskEmail(user?.email)}</strong>. It can take a minute to
+              arrive.
             </p>
           )}
           <Alert>{general}</Alert>
@@ -103,7 +110,11 @@ export default function VerifyEmailDialog({ open, onClose }) {
             onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
             error={codeError}
             disabled={!sent}
-            style={{ letterSpacing: "0.4em", fontSize: "1.25rem", textAlign: "center" }}
+            style={{
+              letterSpacing: "0.4em",
+              fontSize: "1.25rem",
+              textAlign: "center",
+            }}
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3">

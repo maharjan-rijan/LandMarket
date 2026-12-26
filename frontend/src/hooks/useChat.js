@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { askAssistant } from "@/lib/chat";
-import { getErrors } from "@/lib/api";
+import { getErrors } from "@/lib/featureApi";
 
 const KEY = "landmarket-chat";
 const GREETING = {
   role: "assistant",
-  content: "Namaste! I can help you find land, explain how LandMarket works, or answer land buying questions.",
+  content:
+    "Namaste! I can help you find land, explain how LandMarket works, or answer land buying questions.",
 };
 
 const load = () => {
@@ -47,7 +48,10 @@ export default function useChat() {
         // The greeting is ours, not part of what Claude needs; it must start with the person.
         const history = next.slice(1).slice(-12);
         const { reply, lands } = await askAssistant(history);
-        setMessages((m) => [...m, { role: "assistant", content: reply, lands }]);
+        setMessages((m) => [
+          ...m,
+          { role: "assistant", content: reply, lands },
+        ]);
       } catch (err) {
         setError(getErrors(err).message);
       } finally {

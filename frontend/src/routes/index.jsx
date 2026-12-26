@@ -46,6 +46,7 @@ import BuyerPurchases from "@/pages/buyer/BuyerPurchases";
 import AdminOverview from "@/pages/admin/AdminOverview";
 import AdminListings from "@/pages/admin/AdminListings";
 import AdminUsers from "@/pages/admin/AdminUsers";
+import MapSearch from "@/components/MapSearch";
 
 export default function AppRoutes() {
   return (
@@ -58,6 +59,7 @@ export default function AppRoutes() {
         <Route path="/vendors" element={<Vendors />} />
         <Route path="/vendors/:id" element={<VendorProfile />} />
         <Route path="/area-converter" element={<AreaConverter />} />
+        <Route path="/search" element={<MapSearch />} />
 
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />

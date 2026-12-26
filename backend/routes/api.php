@@ -128,3 +128,6 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->name('admin.
     Route::get('lands', [AdminController::class, 'lands'])->name('lands.index');
     Route::delete('lands/{land}', [AdminController::class, 'deleteLand'])->name('lands.destroy');
 });
+
+require __DIR__.'/landmarket.php';
+require __DIR__.'/features.php';

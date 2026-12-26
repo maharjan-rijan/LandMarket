@@ -1,4 +1,4 @@
-import api from "@/lib/api";
+import api from "@/lib/featureApi";
 
 export const OTP_LENGTH = 6;
 export const RESEND_SECONDS = 60;
@@ -17,4 +17,5 @@ export const maskEmail = (email = "") => {
 export const sendEmailOtp = () => api.post("/account/email/send-otp");
 
 // Checks the code the user typed. Resolves when the email is verified.
-export const verifyEmailOtp = (code) => api.post("/account/email/verify", { code });
+export const verifyEmailOtp = (code) =>
+  api.post("/account/email/verify", { code });

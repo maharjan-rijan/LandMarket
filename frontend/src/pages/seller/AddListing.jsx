@@ -10,6 +10,8 @@ import {
 } from "@/data/locations";
 import { formatArea, formatNpr } from "@/lib/format";
 import { sqftOf } from "@/lib/units";
+import { SQM_PER_AANA } from "@/lib/landUnits";
+import PriceEstimate from "@/components/PriceEstimate";
 import { PATHS } from "@/routes/paths";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
@@ -23,6 +25,7 @@ const empty = {
   municipality: "",
   ward: "",
   tole: "",
+  kittaNo: "",
   areaAana: "",
   pricePerAana: "",
   roadFt: "13",
@@ -36,6 +39,7 @@ export default function AddListing() {
   const navigate = useNavigate();
   const [v, setV] = useState(empty);
   const [errors, setErrors] = useState({});
+  const [saving, setSaving] = useState(false);
 
   const set = (k) => (e) => setV((p) => ({ ...p, [k]: e.target.value }));
 
@@ -85,6 +89,7 @@ export default function AddListing() {
       e.ward = wardCount
         ? `Select a ward from 1 to ${wardCount}.`
         : "Select a municipality first.";
+    if (!v.kittaNo.trim()) e.kittaNo = "Enter the kitta number.";
     if (!(area > 0)) e.areaAana = "Enter the area in aana, for example 4.5.";
     if (!(price > 0)) e.pricePerAana = "Enter the price per aana in rupees.";
     if (!(Number(v.roadFt) >= 4)) e.roadFt = "Enter the road width in feet.";
@@ -98,43 +103,47 @@ export default function AddListing() {
     const e = validate();
     setErrors(e);
     if (Object.keys(e).length) {
-      // bring the first problem into view
-      document
-        .querySelector("[aria-invalid='true']")
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      // wait for the error state to render, then show the first problem
+      requestAnimationFrame(() =>
+        document
+          .querySelector("[aria-invalid='true']")
+          ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+      );
       return;
     }
 
-    const land = await createLand({
-      title: v.title.trim(),
-      province: v.province,
-      district: v.district,
-      municipality: v.municipality,
-      ward: Number(v.ward),
-      tole: v.tole.trim(),
-      areaAana: area,
-      pricePerAana: price,
-      roadFt: Number(v.roadFt),
-      facing: v.facing,
-      documents: v.documents,
-      description: v.description.trim(),
-    });
-    if (land) navigate(PATHS.seller.listings);
+    setSaving(true);
+    try {
+      const land = await createLand({
+        title: v.title.trim(),
+        province: v.province,
+        district: v.district,
+        municipality: v.municipality,
+        ward: Number(v.ward),
+        tole: v.tole.trim(),
+        kitta_no: v.kittaNo.trim(),
+        areaAana: area,
+        area_sqm: Number((area * SQM_PER_AANA).toFixed(2)),
+        pricePerAana: price,
+        price: total,
+        roadFt: Number(v.roadFt),
+        facing: v.facing,
+        documents: v.documents,
+        description: v.description.trim(),
+      });
+      if (land) navigate(PATHS.seller.listings);
+    } catch {
+      setErrors({ form: "Could not save the listing. Try again." });
+    } finally {
+      setSaving(false);
+    }
   };
-
-  const placeLine = [
-    v.municipality && (v.ward ? `${v.municipality}-${v.ward}` : v.municipality),
-    v.district,
-    v.province,
-  ]
-    .filter(Boolean)
-    .join(", ");
 
   return (
     <>
       <PageHeader
         title="Add a listing"
-        text="Your listing goes live as soon as you publish it."
+        text="An admin reviews your listing before it goes live."
       />
 
       <form
@@ -222,13 +231,24 @@ export default function AddListing() {
               ))}
             </Input>
           </div>
-          <Input
-            label="Tole / landmark (optional)"
-            name="tole"
-            value={v.tole}
-            onChange={set("tole")}
-            placeholder="For example: near the temple, behind the school"
-          />
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Tole / landmark (optional)"
+              name="tole"
+              value={v.tole}
+              onChange={set("tole")}
+              placeholder="For example: near the temple"
+            />
+            <Input
+              label="Kitta number"
+              name="kittaNo"
+              value={v.kittaNo}
+              onChange={set("kittaNo")}
+              error={errors.kittaNo}
+              hint="As written on the lalpurja."
+            />
+          </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
@@ -281,6 +301,15 @@ export default function AddListing() {
             </Input>
           </div>
 
+          <PriceEstimate
+            key={`${v.district}-${v.municipality}-${v.ward}-${area}-${v.roadFt}`}
+            district={v.district}
+            municipality={v.municipality}
+            ward={v.ward}
+            areaSqm={area * SQM_PER_AANA}
+            roadFt={v.roadFt}
+          />
+
           <Input
             as="textarea"
             label="About this land"
@@ -308,14 +337,18 @@ export default function AddListing() {
               <p className="error-text">{errors.documents}</p>
             ) : (
               <p className="hint">
-                File upload comes with the backend. For now, only the document
+                File upload is not connected yet. For now, only the document
                 names are recorded.
               </p>
             )}
           </fieldset>
 
+          {errors.form && <p className="error-text">{errors.form}</p>}
+
           <div className="flex gap-3">
-            <Button type="submit">Publish listing</Button>
+            <Button type="submit" disabled={saving}>
+              {saving ? "Publishing..." : "Publish listing"}
+            </Button>
             <Button to={PATHS.seller.listings} variant="ghost">
               Cancel
             </Button>
@@ -337,14 +370,17 @@ export default function AddListing() {
           <div className="sheet-pad">
             <p className="font-semibold">{v.title || "Your listing title"}</p>
             <p className="text-sm text-muted">
-              {v.tole && `${v.tole}, `}
-              {v.municipality}
-              {v.ward ? `-${v.ward}` : ""}, {v.district}
+              {[
+                v.tole,
+                v.municipality &&
+                  (v.ward ? `${v.municipality}-${v.ward}` : v.municipality),
+                v.district,
+              ]
+                .filter(Boolean)
+                .join(", ")}
             </p>
             <p className="price num mt-3">
-              {area > 0 && price > 0
-                ? formatNpr(Math.round(area * price))
-                : "रु. 0"}
+              {total ? formatNpr(total) : "रु. 0"}
             </p>
             <p className="text-sm text-muted">
               Total price, calculated from area and price per aana.

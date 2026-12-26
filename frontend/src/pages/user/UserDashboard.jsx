@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-import api, { getErrors } from "@/lib/api";
+import api, { getErrors } from "@/lib/featureApi";
 import { dashboardPath, ROLES } from "@/lib/roles";
 import { PATHS } from "@/routes/paths";
 import Alert from "@/components/ui/Alert";
