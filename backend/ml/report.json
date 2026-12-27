@@ -1,0 +1,16 @@
+{
+  "rows": 515,
+  "chosen": "linear (ridge)",
+  "baseline (district median)": {
+    "MAE_npr_per_aana": 396454,
+    "R2": 0.789
+  },
+  "linear (ridge)": {
+    "MAE_npr_per_aana": 180128,
+    "R2": 0.954
+  },
+  "random forest": {
+    "MAE_npr_per_aana": 185701,
+    "R2": 0.944
+  }
+}

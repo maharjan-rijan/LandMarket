@@ -33,13 +33,14 @@ class SellController extends Controller
     use ApiHelpers;
 
     private const FACINGS = ['East', 'West', 'North', 'South', 'North-East', 'South-East'];
+    private const REQUIRED_DOCUMENTS = ['Lalpurja', 'Citizenship'];
     private const DOCUMENTS = [
-        "Lalpurja",
-        "Naksa (trace map)",
-        "Tax receipt (Malpot)",
-        "Charkilla certificate",
-        "Citizenship copy of owner",
-        "Road access letter",
+        'Lalpurja',
+        'Citizenship',
+        'Naksa (trace map)',
+        'Tax receipt (Malpot)',
+        'Charkilla certificate',
+        'Road access letter',
     ];
 
     // ---------------------------------------------------------------- dashboard
@@ -76,8 +77,8 @@ class SellController extends Controller
     {
         $data = $request->validate($this->landRules());
 
-        if (! in_array('Lalpurja', $data['documents'], true)) {
-            throw ValidationException::withMessages(['documents' => 'A lalpurja is required for every listing.']);
+        if (array_diff(self::REQUIRED_DOCUMENTS, $data['documents'])) {
+            throw ValidationException::withMessages(['documents' => 'Lalpurja and Citizenship are required.']);
         }
 
         $user = $request->user();
@@ -336,9 +337,12 @@ class SellController extends Controller
 
         return [
             'title'          => [$req, 'string', 'min:5', 'max:150'],
+            'province'       => ['nullable', 'string', 'max:100'],
             'district'       => [$req, 'string', 'max:100'],
             'municipality'   => [$req, 'string', 'max:100'],
             'ward'           => [$req, 'integer', 'between:1,35'],
+            'tole'           => ['nullable', 'string', 'max:150'],
+            'kitta_no'       => ['nullable', 'string', 'max:30'],
             'area_aana'      => [$req, 'numeric', 'gt:0'],
             'price_per_aana' => [$req, 'numeric', 'gt:0'],
             'road_ft'        => [$req, 'integer', 'min:4'],

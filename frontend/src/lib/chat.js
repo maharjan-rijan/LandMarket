@@ -1,4 +1,4 @@
-import api from "@/lib/featureApi";
+import api from "@/lib/api";
 
 // Sends the conversation so far; the last item must be the person's message.
 // Returns { reply, lands }.

@@ -40,4 +40,6 @@ return [
         'model' => env('ANTHROPIC_MODEL', 'claude-sonnet-5-5'),
     ],
 
+    'ml' => ['python' => env('ML_PYTHON', 'python')],
+
 ];

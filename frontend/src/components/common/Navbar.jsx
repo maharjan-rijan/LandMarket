@@ -7,6 +7,7 @@ import { PATHS } from "@/routes/paths";
 import Logo from "@/components/common/Logo";
 import Button from "@/components/ui/Button";
 import { CloseIcon, MenuIcon } from "@/hooks/icons";
+import NotificationBell from "../ui/NotificationBell";
 
 const links = [
   { to: PATHS.lands, label: "Lands" },
@@ -35,6 +36,7 @@ export default function Navbar() {
             ))}
             {user ? (
               <>
+              <NotificationBell />
                 <NavLink to={dashboardPath(user.role)} className={linkClass}>
                   Dashboard
                 </NavLink>

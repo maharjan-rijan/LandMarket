@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import api, { getErrors } from "@/lib/featureApi";
+import api, { getErrors } from "@/lib/api";
 import { checkPhotoFile } from "@/lib/crop";
 import Alert from "@/components/ui/Alert";
 import Avatar from "@/components/ui/Avatar";

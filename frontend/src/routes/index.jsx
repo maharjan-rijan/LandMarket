@@ -31,6 +31,7 @@ import UserDashboard from "@/pages/user/UserDashboard";
 import SellerOverview from "@/pages/seller/SellerOverview";
 import SellerListings from "@/pages/seller/SellerListings";
 import AddListing from "@/pages/seller/AddListing";
+import AddLandDocuments from "@/pages/seller/AddLandDocuments";
 import SellerInquiries from "@/pages/seller/SellerInquiries";
 import SellerDemands from "@/pages/seller/SellerDemands";
 import SellerStore from "@/pages/seller/SellerStore";
@@ -47,6 +48,8 @@ import AdminOverview from "@/pages/admin/AdminOverview";
 import AdminListings from "@/pages/admin/AdminListings";
 import AdminUsers from "@/pages/admin/AdminUsers";
 import MapSearch from "@/components/MapSearch";
+import AddDocuments from "@/pages/seller/AddLandDocuments";
+import ManageDocuments from "@/pages/seller/ManageDocuments";
 
 export default function AppRoutes() {
   return (
@@ -104,6 +107,8 @@ export default function AppRoutes() {
           <Route path="/seller/dashboard" element={<SellerOverview />} />
           <Route path="/seller/listings" element={<SellerListings />} />
           <Route path="/seller/listings/new" element={<AddListing />} />
+          <Route path="/seller/listings/documents" element={<AddLandDocuments />} />
+          <Route path="/seller/listings/:id/documents" element={<ManageDocuments />} />
           <Route path="/seller/inquiries" element={<SellerInquiries />} />
           <Route path="/seller/demands" element={<SellerDemands />} />
           <Route path="/seller/store" element={<SellerStore />} />

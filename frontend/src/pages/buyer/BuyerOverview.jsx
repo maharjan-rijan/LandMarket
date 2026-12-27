@@ -9,6 +9,7 @@ import StatStrip from "@/components/dashboard/StatStrip";
 import InquiryList from "@/components/dashboard/InquiryList";
 import PageHeader from "@/components/common/PageHeader";
 import LandCard from "@/components/land/LandCard";
+import SimilarLands from "@/components/SimilarLands";
 
 export default function BuyerOverview() {
   const { user } = useAuth();
@@ -56,6 +57,15 @@ export default function BuyerOverview() {
 
       <div className="flex flex-col gap-8">
         <StatStrip items={stats} />
+
+        {savedIds.length > 0 ? (
+          // the key reloads recommendations when the saved list changes
+          <SimilarLands key={savedIds.join()} />
+        ) : (
+          <p className="text-muted">
+            Save a land you like to get recommendations here.
+          </p>
+        )}
 
         <section aria-labelledby="new-h">
           <div className="section-head" style={{ marginBottom: "1rem" }}>

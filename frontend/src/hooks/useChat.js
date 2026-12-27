@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { askAssistant } from "@/lib/chat";
-import { getErrors } from "@/lib/featureApi";
+import { getErrors } from "@/lib/api";
 
 const KEY = "landmarket-chat";
 const GREETING = {

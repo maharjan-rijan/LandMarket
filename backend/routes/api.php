@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\EmailOtpController;
 use App\Http\Controllers\Api\LandController;
 use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\SellController;
+use App\Http\Controllers\Api\LandDocumentController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -102,6 +103,7 @@ Route::middleware(['auth:sanctum', 'role:seller'])->prefix('seller')->name('sell
     Route::patch('lands/{land}/status', [SellController::class, 'setLandStatus'])->name('lands.status'); // { status: active|sold|closed, buyer_name?, buyer_email? }
     Route::delete('lands/{land}', [SellController::class, 'deleteLand'])->name('lands.destroy');
 
+    Route::post('lands/{id}/documents', [LandDocumentController::class, 'store'])->middleware('auth:sanctum');
     // Inbox for this seller's store
     Route::get('inquiries', [SellController::class, 'inquiries'])->name('inquiries.index');
     Route::patch('inquiries/{inquiry}', [SellController::class, 'updateInquiry'])->name('inquiries.update'); // { status: replied|closed }
@@ -131,3 +133,8 @@ Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->name('admin.
 
 require __DIR__.'/landmarket.php';
 require __DIR__.'/features.php';
+require __DIR__.'/ml.php';
+require __DIR__.'/documents.php';
+require __DIR__.'/notifications.php';
+
+

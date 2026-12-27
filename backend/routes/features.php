@@ -1,5 +1,5 @@
 <?php
-use App\Http\Controllers\FeatureController as F;
+use App\Http\Controllers\Api\FeatureController as F;
 use Illuminate\Support\Facades\Route;
 
 Route::get('price-estimate', [F::class, 'estimate'])->middleware('throttle:30,1');

@@ -1,4 +1,4 @@
-import api from "@/lib/featureApi";
+import api from "@/lib/api";
 
 export const OTP_LENGTH = 6;
 export const RESEND_SECONDS = 60;

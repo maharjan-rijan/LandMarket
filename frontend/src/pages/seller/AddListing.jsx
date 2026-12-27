@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useData } from "@/store/DataContext";
+import { useLocation, useNavigate } from "react-router-dom";
+import { REQUIRED_DOCS } from "@/lib/documentRules";
 import { DOCUMENTS, FACINGS } from "@/data/districts";
 import {
   PROVINCES,
@@ -10,8 +10,7 @@ import {
 } from "@/data/locations";
 import { formatArea, formatNpr } from "@/lib/format";
 import { sqftOf } from "@/lib/units";
-import { SQM_PER_AANA } from "@/lib/landUnits";
-import PriceEstimate from "@/components/PriceEstimate";
+import PricePrediction from "@/components/PricePrediction";
 import { PATHS } from "@/routes/paths";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
@@ -31,15 +30,22 @@ const empty = {
   roadFt: "13",
   facing: "East",
   description: "",
-  documents: ["Lalpurja"],
+  documents: [],
 };
 
+// "Citizenship copy of owner" is the same document as "Citizenship", so show one box
+const DOC_OPTIONS = [
+  ...new Set([
+    ...REQUIRED_DOCS,
+    ...DOCUMENTS.filter((d) => !/citizenship/i.test(d)),
+  ]),
+];
+
 export default function AddListing() {
-  const { createLand } = useData();
+  const { state } = useLocation();
   const navigate = useNavigate();
-  const [v, setV] = useState(empty);
+  const [v, setV] = useState(state?.draft ?? empty); // restores data on "Back"
   const [errors, setErrors] = useState({});
-  const [saving, setSaving] = useState(false);
 
   const set = (k) => (e) => setV((p) => ({ ...p, [k]: e.target.value }));
 
@@ -93,12 +99,12 @@ export default function AddListing() {
     if (!(area > 0)) e.areaAana = "Enter the area in aana, for example 4.5.";
     if (!(price > 0)) e.pricePerAana = "Enter the price per aana in rupees.";
     if (!(Number(v.roadFt) >= 4)) e.roadFt = "Enter the road width in feet.";
-    if (!v.documents.includes("Lalpurja"))
-      e.documents = "A lalpurja is required for every listing.";
+    if (!REQUIRED_DOCS.every((d) => v.documents.includes(d)))
+      e.documents = "Tick both Lalpurja and Citizenship to publish.";
     return e;
   };
 
-  const submit = async (ev) => {
+  const submit = (ev) => {
     ev.preventDefault();
     const e = validate();
     setErrors(e);
@@ -112,38 +118,14 @@ export default function AddListing() {
       return;
     }
 
-    setSaving(true);
-    try {
-      const land = await createLand({
-        title: v.title.trim(),
-        province: v.province,
-        district: v.district,
-        municipality: v.municipality,
-        ward: Number(v.ward),
-        tole: v.tole.trim(),
-        kitta_no: v.kittaNo.trim(),
-        areaAana: area,
-        area_sqm: Number((area * SQM_PER_AANA).toFixed(2)),
-        pricePerAana: price,
-        price: total,
-        roadFt: Number(v.roadFt),
-        facing: v.facing,
-        documents: v.documents,
-        description: v.description.trim(),
-      });
-      if (land) navigate(PATHS.seller.listings);
-    } catch {
-      setErrors({ form: "Could not save the listing. Try again." });
-    } finally {
-      setSaving(false);
-    }
+    navigate(PATHS.seller.documents, { state: { draft: v } });
   };
 
   return (
     <>
       <PageHeader
         title="Add a listing"
-        text="An admin reviews your listing before it goes live."
+        text="Fill in the details, then upload your documents."
       />
 
       <form
@@ -301,13 +283,15 @@ export default function AddListing() {
             </Input>
           </div>
 
-          <PriceEstimate
-            key={`${v.district}-${v.municipality}-${v.ward}-${area}-${v.roadFt}`}
+          <PricePrediction
             district={v.district}
             municipality={v.municipality}
-            ward={v.ward}
-            areaSqm={area * SQM_PER_AANA}
-            roadFt={v.roadFt}
+            facing={v.facing}
+            areaAana={area}
+            roadFt={Number(v.roadFt)}
+            onUse={(rate) =>
+              setV((p) => ({ ...p, pricePerAana: String(rate) }))
+            }
           />
 
           <Input
@@ -322,7 +306,7 @@ export default function AddListing() {
           <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
             <legend className="sr-only">Documents you hold</legend>
             <div className="grid gap-2 sm:grid-cols-2">
-              {DOCUMENTS.map((d) => (
+              {DOC_OPTIONS.map((d) => (
                 <Input
                   key={d}
                   type="checkbox"
@@ -337,18 +321,14 @@ export default function AddListing() {
               <p className="error-text">{errors.documents}</p>
             ) : (
               <p className="hint">
-                File upload is not connected yet. For now, only the document
-                names are recorded.
+                Lalpurja and Citizenship are required. You upload the files
+                next.
               </p>
             )}
           </fieldset>
 
-          {errors.form && <p className="error-text">{errors.form}</p>}
-
           <div className="flex gap-3">
-            <Button type="submit" disabled={saving}>
-              {saving ? "Publishing..." : "Publish listing"}
-            </Button>
+            <Button type="submit">Publish listing</Button>
             <Button to={PATHS.seller.listings} variant="ghost">
               Cancel
             </Button>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import useForm from "@/hooks/useForm";
-import api from "@/lib/featureApi";
+import api from "@/lib/api";
 import { ROLE_LABELS, ROLE_TONES } from "@/lib/roles";
 import Alert from "@/components/ui/Alert";
 import Badge from "@/components/ui/Badge";

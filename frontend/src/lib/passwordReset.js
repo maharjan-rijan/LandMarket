@@ -1,4 +1,4 @@
-import api from "@/lib/featureApi";
+import api from "@/lib/api";
 
 // Step 1. Emails a one-time code to the address. The API answers the same way whether or not
 // the address has an account, so this never reveals who is registered.

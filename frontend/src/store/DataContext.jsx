@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import api, { getErrors } from "@/lib/featureApi";
+import api, { getErrors } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { getUserId } from "@/lib/user";
 import {

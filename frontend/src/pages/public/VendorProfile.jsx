@@ -13,15 +13,16 @@ export default function VendorProfile() {
   const { id } = useParams();
   const { getVendor, lands } = useData();
   const vendor = getVendor(id);
-  const { items, pager } = usePagination(mine, { pageSize: 12, resetKey: id });
-
-  if (!vendor) return <NotFound />;
-
+  // declared before usePagination; vendor?. covers a seller that is not found
   const mine = lands.filter(
     (l) =>
-      l.vendorId === vendor.id &&
+      l.vendorId === vendor?.id &&
       (l.status === "active" || l.status === "sold"),
   );
+  const { items, pager } = usePagination(mine, { pageSize: 12, resetKey: id });
+
+  // must stay after all hooks
+  if (!vendor) return <NotFound />;
 
   return (
     <div className="wrap section" style={{ paddingTop: "1.5rem" }}>
@@ -74,13 +75,13 @@ export default function VendorProfile() {
       </div>
       {mine.length ? (
         <>
-        <div className="land-grid">
-          {items.map((l) => (
-            <LandCard key={l.id} land={l} />
-          ))}
-        </div>
-         <Pagination {...pager} noun="listings" />
-         </>
+          <div className="land-grid">
+            {items.map((l) => (
+              <LandCard key={l.id} land={l} />
+            ))}
+          </div>
+          <Pagination pager={pager} noun="listings" className="mt-6" />
+        </>
       ) : (
         <EmptyState
           title="No active listings"

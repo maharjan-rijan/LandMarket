@@ -1,0 +1,516 @@
+district,municipality,facing,area_aana,road_ft,price_per_aana
+Bhaktapur,Suryabinayak,East,5,13,2900000
+Bhaktapur,Changunarayan,South-East,8,16,1850000
+Bhaktapur,"Madhyapur Thimi",East,8,16,1900000
+Bhaktapur,Changunarayan,North-East,4,16,2140000
+Bhaktapur,"Madhyapur Thimi",South,4,26,3400000
+Bhaktapur,"Madhyapur Thimi",North-East,3,26,3420000
+Bhaktapur,Changunarayan,West,10,20,1910000
+Bhaktapur,Changunarayan,North,6,16,1920000
+Bhaktapur,Changunarayan,East,6,16,2030000
+Bhaktapur,Changunarayan,East,3.5,10,1840000
+Bhaktapur,"Madhyapur Thimi",West,5,20,2800000
+Bhaktapur,Changunarayan,South-East,12,10,1470000
+Bhaktapur,"Madhyapur Thimi",South-East,6,8,2570000
+Bhaktapur,Changunarayan,North,6,13,1740000
+Bhaktapur,Suryabinayak,South,5,10,2340000
+Bhaktapur,Suryabinayak,West,5,20,2500000
+Bhaktapur,"Madhyapur Thimi",North,3,13,2730000
+Bhaktapur,Suryabinayak,East,10,13,2630000
+Bhaktapur,"Madhyapur Thimi",East,6,26,3350000
+Bhaktapur,"Madhyapur Thimi",North,4,40,3790000
+Bhaktapur,Changunarayan,South,3.5,20,2000000
+Bhaktapur,"Madhyapur Thimi",East,6,10,2620000
+Bhaktapur,Changunarayan,North-East,5,20,1860000
+Bhaktapur,Suryabinayak,South,6,13,2640000
+Bhaktapur,Suryabinayak,North-East,3,10,2830000
+Bhaktapur,Suryabinayak,North-East,3.5,20,2730000
+Bhaktapur,Changunarayan,South,16,40,2280000
+Bhaktapur,Suryabinayak,West,5,13,2050000
+Bhaktapur,Suryabinayak,South-East,5,16,2600000
+Bhaktapur,Changunarayan,North,6,20,1870000
+Bhaktapur,"Madhyapur Thimi",West,12,13,2360000
+Bhaktapur,"Madhyapur Thimi",North,32,20,2260000
+Bhaktapur,"Madhyapur Thimi",South-East,5,20,3080000
+Bhaktapur,Suryabinayak,East,8,20,2500000
+Bhaktapur,Changunarayan,North-East,32,13,1590000
+Bhaktapur,Suryabinayak,North-East,12,20,2440000
+Bhaktapur,Suryabinayak,West,3,16,2450000
+Bhaktapur,Suryabinayak,South,10,20,2370000
+Bhaktapur,"Madhyapur Thimi",North,10,40,3520000
+Bhaktapur,Suryabinayak,South-East,2.5,10,2880000
+Bhaktapur,Suryabinayak,North,10,40,3250000
+Bhaktapur,"Madhyapur Thimi",North-East,2.5,8,2930000
+Bhaktapur,"Madhyapur Thimi",East,2.5,10,2790000
+Bhaktapur,"Madhyapur Thimi",North,5,16,2980000
+Bhaktapur,Changunarayan,North-East,4,13,2010000
+Bhaktapur,"Madhyapur Thimi",East,32,20,2710000
+Bhaktapur,Changunarayan,North,3,10,1600000
+Bhaktapur,"Madhyapur Thimi",South-East,16,8,2290000
+Bhaktapur,"Madhyapur Thimi",East,4,20,3100000
+Bhaktapur,Changunarayan,South-East,2.5,10,1690000
+Bhaktapur,Changunarayan,North-East,2.5,13,2190000
+Bhaktapur,Suryabinayak,North-East,5,20,2480000
+Bhaktapur,Suryabinayak,North,10,10,2130000
+Bhaktapur,Suryabinayak,South-East,32,8,2010000
+Bhaktapur,Suryabinayak,West,6,16,2580000
+Bhaktapur,"Madhyapur Thimi",West,4,40,3670000
+Bhaktapur,"Madhyapur Thimi",South-East,6,20,3240000
+Bhaktapur,Suryabinayak,North,4,20,2820000
+Bhaktapur,Changunarayan,South-East,8,13,1800000
+Bhaktapur,Changunarayan,North-East,12,13,1720000
+Bhaktapur,Suryabinayak,East,5,13,2790000
+Bhaktapur,Changunarayan,North,32,13,1520000
+Bhaktapur,"Madhyapur Thimi",South,6,20,2860000
+Bhaktapur,"Madhyapur Thimi",South,2.5,20,2920000
+Bhaktapur,"Madhyapur Thimi",North-East,3,40,3560000
+Bhaktapur,Changunarayan,South,3,13,1780000
+Bhaktapur,Suryabinayak,North,10,20,2210000
+Bhaktapur,Suryabinayak,North-East,4,40,3680000
+Bhaktapur,Suryabinayak,South,8,13,2260000
+Bhaktapur,Suryabinayak,North-East,16,26,2470000
+Bhaktapur,"Madhyapur Thimi",North-East,16,10,2370000
+Bhaktapur,Suryabinayak,North,32,8,1690000
+Bhaktapur,Changunarayan,West,12,40,1870000
+Bhaktapur,Suryabinayak,South-East,5,20,2890000
+Bhaktapur,Suryabinayak,North,3,16,2410000
+Bhaktapur,Suryabinayak,East,2.5,16,3160000
+Bhaktapur,Suryabinayak,South,4,40,3210000
+Bhaktapur,"Madhyapur Thimi",West,2.5,13,3040000
+Bhaktapur,"Madhyapur Thimi",East,10,10,2730000
+Bhaktapur,"Madhyapur Thimi",West,5,13,2380000
+Bhaktapur,Suryabinayak,South,4,26,3290000
+Bhaktapur,Suryabinayak,South,6,40,3540000
+Bhaktapur,Suryabinayak,North,6,16,2550000
+Bhaktapur,Suryabinayak,North-East,5,13,2740000
+Bhaktapur,"Madhyapur Thimi",North-East,2.5,13,3160000
+Bhaktapur,Changunarayan,North-East,5,10,1860000
+Bhaktapur,"Madhyapur Thimi",East,5,13,2980000
+Bhaktapur,"Madhyapur Thimi",East,4,26,3060000
+Bhaktapur,Changunarayan,South,4,8,1810000
+Bhaktapur,Suryabinayak,South,8,16,2590000
+Bhaktapur,"Madhyapur Thimi",South-East,2.5,20,3400000
+Bhaktapur,Suryabinayak,North-East,8,8,2150000
+Bhaktapur,Changunarayan,West,2.5,13,1800000
+Chitwan,Bharatpur,South,16,24,650000
+Chitwan,Ratnanagar,West,32,20,420000
+Chitwan,Bharatpur,South,3,20,1010000
+Chitwan,Bharatpur,South-East,5,13,770000
+Chitwan,Bharatpur,South-East,5,13,860000
+Chitwan,Bharatpur,East,16,16,830000
+Chitwan,Ratnanagar,North-East,2.5,8,500000
+Chitwan,Bharatpur,East,32,13,680000
+Chitwan,Ratnanagar,North,4,13,530000
+Chitwan,Bharatpur,South-East,3,13,800000
+Chitwan,Ratnanagar,South-East,12,13,490000
+Chitwan,Bharatpur,South-East,2.5,16,950000
+Chitwan,Ratnanagar,North,5,10,440000
+Chitwan,Ratnanagar,East,4,10,490000
+Chitwan,Ratnanagar,South,12,20,500000
+Chitwan,Bharatpur,East,12,26,960000
+Chitwan,Bharatpur,South,32,13,650000
+Chitwan,Ratnanagar,North,8,40,580000
+Chitwan,Bharatpur,East,12,13,710000
+Chitwan,Bharatpur,South-East,3.5,13,930000
+Chitwan,Bharatpur,South-East,16,20,790000
+Chitwan,Bharatpur,North-East,32,8,640000
+Chitwan,Bharatpur,East,3.5,8,710000
+Chitwan,Ratnanagar,South-East,3,8,560000
+Chitwan,Ratnanagar,South-East,4,13,520000
+Chitwan,Bharatpur,North,32,26,810000
+Chitwan,Bharatpur,West,8,26,750000
+Chitwan,Ratnanagar,South-East,8,20,570000
+Chitwan,Bharatpur,South-East,3.5,8,790000
+Chitwan,Ratnanagar,West,12,26,500000
+Chitwan,Bharatpur,North-East,3,10,780000
+Chitwan,Bharatpur,West,5,20,880000
+Chitwan,Bharatpur,North-East,12,10,740000
+Chitwan,Bharatpur,North,8,20,770000
+Chitwan,Ratnanagar,East,5,13,500000
+Chitwan,Ratnanagar,South,2.5,20,640000
+Chitwan,Ratnanagar,East,3.5,10,550000
+Chitwan,Bharatpur,South-East,32,26,770000
+Chitwan,Ratnanagar,West,10,13,430000
+Chitwan,Ratnanagar,West,6,26,620000
+Chitwan,Bharatpur,North-East,32,13,720000
+Chitwan,Ratnanagar,West,8,10,490000
+Chitwan,Bharatpur,East,5,13,850000
+Chitwan,Bharatpur,North-East,5,26,870000
+Chitwan,Bharatpur,North-East,4,16,840000
+Chitwan,Bharatpur,South,6,20,930000
+Chitwan,Ratnanagar,South,3.5,26,700000
+Chitwan,Ratnanagar,South-East,3,20,570000
+Chitwan,Ratnanagar,North-East,3,40,740000
+Chitwan,Bharatpur,South-East,6,10,790000
+Chitwan,Ratnanagar,West,12,16,480000
+Chitwan,Ratnanagar,East,5,20,660000
+Chitwan,Ratnanagar,South-East,4,20,600000
+Chitwan,Bharatpur,North-East,10,40,1010000
+Chitwan,Ratnanagar,North,3,13,540000
+Chitwan,Ratnanagar,North-East,12,8,470000
+Chitwan,Ratnanagar,West,8,20,570000
+Chitwan,Ratnanagar,South-East,4,10,540000
+Chitwan,Ratnanagar,West,10,20,510000
+Chitwan,Ratnanagar,South,16,26,540000
+Chitwan,Bharatpur,West,5,20,890000
+Chitwan,Ratnanagar,South-East,2.5,20,580000
+Chitwan,Bharatpur,East,4,20,910000
+Chitwan,Ratnanagar,South-East,5,8,520000
+Chitwan,Ratnanagar,South-East,3.5,13,510000
+Chitwan,Ratnanagar,North,2.5,20,580000
+Chitwan,Bharatpur,South-East,8,13,720000
+Chitwan,Bharatpur,West,32,20,720000
+Chitwan,Bharatpur,South,12,16,730000
+Chitwan,Bharatpur,South,32,13,600000
+Chitwan,Bharatpur,North,16,10,620000
+Chitwan,Ratnanagar,East,3,40,830000
+Chitwan,Bharatpur,North,3,13,820000
+Chitwan,Bharatpur,West,5,20,770000
+Chitwan,Ratnanagar,North-East,3.5,16,530000
+Chitwan,Ratnanagar,East,3,10,550000
+Chitwan,Bharatpur,East,4,10,840000
+Chitwan,Bharatpur,East,6,10,800000
+Chitwan,Bharatpur,South-East,3.5,8,700000
+Chitwan,Bharatpur,South-East,6,20,780000
+Chitwan,Bharatpur,North,5,20,850000
+Chitwan,Ratnanagar,South,16,13,450000
+Kaski,"Pokhara Metropolitan City",East,6,20,1400000
+Kaski,"Pokhara Metropolitan City",North-East,10,13,1100000
+Kaski,"Pokhara Metropolitan City",North,10,8,1180000
+Kaski,"Pokhara Metropolitan City",West,2.5,16,1410000
+Kaski,"Pokhara Metropolitan City",West,2.5,8,1330000
+Kaski,"Pokhara Metropolitan City",South,4,13,1530000
+Kaski,"Pokhara Metropolitan City",South-East,5,13,1210000
+Kaski,"Pokhara Metropolitan City",North-East,2.5,20,1540000
+Kaski,"Pokhara Metropolitan City",South-East,2.5,13,1450000
+Kaski,"Pokhara Metropolitan City",South-East,12,26,1580000
+Kaski,"Pokhara Metropolitan City",North-East,2.5,40,2040000
+Kaski,"Pokhara Metropolitan City",North-East,4,26,1480000
+Kaski,"Pokhara Metropolitan City",South-East,6,26,1690000
+Kaski,"Pokhara Metropolitan City",East,10,13,1290000
+Kaski,"Pokhara Metropolitan City",North,2.5,16,1270000
+Kaski,"Pokhara Metropolitan City",West,4,20,1330000
+Kaski,"Pokhara Metropolitan City",North,16,13,1210000
+Kaski,"Pokhara Metropolitan City",North-East,5,20,1520000
+Kaski,"Pokhara Metropolitan City",North,2.5,13,1340000
+Kaski,"Pokhara Metropolitan City",North-East,16,16,1210000
+Kaski,"Pokhara Metropolitan City",North,16,13,1050000
+Kaski,"Pokhara Metropolitan City",West,3,26,1680000
+Kaski,"Pokhara Metropolitan City",North-East,8,16,1360000
+Kaski,"Pokhara Metropolitan City",North-East,16,13,1300000
+Kaski,"Pokhara Metropolitan City",North-East,32,26,1360000
+Kaski,"Pokhara Metropolitan City",South-East,32,20,1160000
+Kaski,"Pokhara Metropolitan City",North-East,8,20,1240000
+Kaski,"Pokhara Metropolitan City",North,8,8,1230000
+Kaski,"Pokhara Metropolitan City",South-East,3,26,1700000
+Kaski,"Pokhara Metropolitan City",North-East,4,20,1560000
+Kaski,"Pokhara Metropolitan City",North-East,3.5,8,1410000
+Kaski,"Pokhara Metropolitan City",South,2.5,10,1450000
+Kaski,"Pokhara Metropolitan City",South,5,20,1500000
+Kaski,"Pokhara Metropolitan City",East,4,13,1430000
+Kaski,"Pokhara Metropolitan City",South,12,20,1300000
+Kaski,"Pokhara Metropolitan City",South-East,32,26,1280000
+Kaski,"Pokhara Metropolitan City",North,12,10,1130000
+Kaski,"Pokhara Metropolitan City",West,8,8,1110000
+Kaski,"Pokhara Metropolitan City",East,4,16,1370000
+Kaski,"Pokhara Metropolitan City",West,12,10,1140000
+Kaski,"Pokhara Metropolitan City",North,4,16,1250000
+Kaski,"Pokhara Metropolitan City",North,10,40,1400000
+Kaski,"Pokhara Metropolitan City",North,6,8,1090000
+Kaski,"Pokhara Metropolitan City",East,10,16,1280000
+Kaski,"Pokhara Metropolitan City",North,8,8,1260000
+Kaski,"Pokhara Metropolitan City",East,6,13,1290000
+Kaski,"Pokhara Metropolitan City",West,5,16,1440000
+Kaski,"Pokhara Metropolitan City",North,16,16,1120000
+Kaski,"Pokhara Metropolitan City",West,3.5,10,1260000
+Kaski,"Pokhara Metropolitan City",South,16,13,1160000
+Kaski,"Pokhara Metropolitan City",North,4,16,1310000
+Kaski,"Pokhara Metropolitan City",North,3,8,1290000
+Kaski,"Pokhara Metropolitan City",South-East,5,8,1120000
+Kaski,"Pokhara Metropolitan City",West,16,16,1270000
+Kaski,"Pokhara Metropolitan City",South-East,5,26,1470000
+Kaski,"Pokhara Metropolitan City",North-East,3,13,1310000
+Kaski,"Pokhara Metropolitan City",West,4,13,1190000
+Kaski,"Pokhara Metropolitan City",North-East,4,13,1460000
+Kaski,"Pokhara Metropolitan City",North-East,32,40,1520000
+Kaski,"Pokhara Metropolitan City",North-East,5,40,1870000
+Kaski,"Pokhara Metropolitan City",South-East,3.5,40,1840000
+Kaski,"Pokhara Metropolitan City",South-East,5,20,1480000
+Kaski,"Pokhara Metropolitan City",North,4,10,1240000
+Kaski,"Pokhara Metropolitan City",North,6,8,1220000
+Kaski,"Pokhara Metropolitan City",North-East,4,26,1450000
+Kaski,"Pokhara Metropolitan City",East,12,20,1300000
+Kaski,"Pokhara Metropolitan City",East,32,20,1150000
+Kaski,"Pokhara Metropolitan City",South,4,20,1370000
+Kaski,"Pokhara Metropolitan City",East,6,20,1450000
+Kaski,"Pokhara Metropolitan City",North,12,13,1150000
+Kaski,"Pokhara Metropolitan City",West,16,20,1310000
+Kaski,"Pokhara Metropolitan City",West,5,10,1150000
+Kaski,"Pokhara Metropolitan City",South,5,20,1290000
+Kaski,"Pokhara Metropolitan City",South-East,16,10,1160000
+Kaski,"Pokhara Metropolitan City",East,3,16,1560000
+Kaski,"Pokhara Metropolitan City",North,2.5,40,1870000
+Kaski,"Pokhara Metropolitan City",South,3.5,40,1890000
+Kaski,"Pokhara Metropolitan City",North-East,4,20,1650000
+Kaski,"Pokhara Metropolitan City",West,3.5,13,1380000
+Kaski,"Pokhara Metropolitan City",West,3.5,20,1350000
+Kaski,"Pokhara Metropolitan City",East,10,13,1390000
+Kaski,"Pokhara Metropolitan City",South,2.5,40,1860000
+Kathmandu,"Chandragiri Municipality",North,23,13,450000
+Kathmandu,Budhanilkantha,South,5,20,5200000
+Kathmandu,Tarakeshwar,East,12,26,2600000
+Kathmandu,Nagarjun,East,5,13,2400000
+Kathmandu,Chandragiri,North,10,26,3500000
+Kathmandu,Tokha,West,3,20,4410000
+Kathmandu,Budhanilkantha,West,2.5,8,4270000
+Kathmandu,Tarakeshwar,East,32,20,2520000
+Kathmandu,Tokha,North-East,5,26,4840000
+Kathmandu,Kirtipur,East,4,8,3690000
+Kathmandu,Kirtipur,South-East,5,8,3760000
+Kathmandu,Kirtipur,South,5,10,3620000
+Kathmandu,Tarakeshwar,West,3.5,26,2640000
+Kathmandu,Chandragiri,North-East,4,26,3380000
+Kathmandu,Budhanilkantha,North-East,6,40,5870000
+Kathmandu,Gokarneshwor,South-East,6,20,3480000
+Kathmandu,Tarakeshwar,North,2.5,40,3540000
+Kathmandu,Nagarjun,North,5,8,2890000
+Kathmandu,Nagarjun,West,3,20,3530000
+Kathmandu,Chandragiri,North,4,8,2640000
+Kathmandu,Budhanilkantha,North-East,10,26,4690000
+Kathmandu,Kirtipur,East,10,20,3350000
+Kathmandu,Gokarneshwor,South,3.5,20,3540000
+Kathmandu,Gokarneshwor,North,2.5,10,3140000
+Kathmandu,Chandragiri,West,4,40,3270000
+Kathmandu,Tokha,South-East,5,40,5140000
+Kathmandu,Kirtipur,East,4,20,3760000
+Kathmandu,Budhanilkantha,South,3,8,4070000
+Kathmandu,Kirtipur,South-East,2.5,13,3600000
+Kathmandu,Tarakeshwar,East,10,10,2440000
+Kathmandu,Chandragiri,North,4,40,3940000
+Kathmandu,Budhanilkantha,East,5,40,6450000
+Kathmandu,Tokha,North,32,20,3550000
+Kathmandu,Chandragiri,East,5,40,3630000
+Kathmandu,Nagarjun,South-East,4,16,2840000
+Kathmandu,Tarakeshwar,South-East,12,20,2650000
+Kathmandu,Tokha,West,5,20,4060000
+Kathmandu,Kirtipur,South,16,20,3420000
+Kathmandu,Budhanilkantha,North,10,16,4070000
+Kathmandu,Tarakeshwar,West,3,10,2210000
+Kathmandu,Gokarneshwor,North-East,12,26,3900000
+Kathmandu,Nagarjun,South-East,3.5,20,3490000
+Kathmandu,Kirtipur,South,32,8,2680000
+Kathmandu,Chandragiri,South-East,4,26,3030000
+Kathmandu,Tarakeshwar,East,5,40,3230000
+Kathmandu,Chandragiri,South,16,13,2700000
+Kathmandu,Tarakeshwar,East,8,26,2730000
+Kathmandu,Budhanilkantha,South,4,8,4830000
+Kathmandu,Chandragiri,North,4,20,2950000
+Kathmandu,Budhanilkantha,West,12,13,3500000
+Kathmandu,Gokarneshwor,East,8,13,3020000
+Kathmandu,Budhanilkantha,West,32,10,3210000
+Kathmandu,Chandragiri,East,3,26,3120000
+Kathmandu,Nagarjun,North,16,8,2270000
+Kathmandu,Tokha,West,5,13,3700000
+Kathmandu,Kirtipur,North-East,4,16,3800000
+Kathmandu,Budhanilkantha,East,8,16,4420000
+Kathmandu,Nagarjun,North-East,5,16,3430000
+Kathmandu,Kirtipur,South-East,5,16,3960000
+Kathmandu,Tarakeshwar,East,5,40,3840000
+Kathmandu,Gokarneshwor,South,32,26,3320000
+Kathmandu,Chandragiri,North,2.5,10,3070000
+Kathmandu,Budhanilkantha,South,8,16,5030000
+Kathmandu,Budhanilkantha,North-East,12,40,5500000
+Kathmandu,Kirtipur,South-East,3,26,4850000
+Kathmandu,Nagarjun,South,5,20,3260000
+Kathmandu,Nagarjun,North,4,8,2460000
+Kathmandu,Nagarjun,North,16,13,2550000
+Kathmandu,Budhanilkantha,North,6,13,4780000
+Kathmandu,Chandragiri,North-East,4,40,4190000
+Kathmandu,Nagarjun,South,6,16,2970000
+Kathmandu,Budhanilkantha,West,5,13,3890000
+Kathmandu,Budhanilkantha,East,3.5,8,4400000
+Kathmandu,Tarakeshwar,West,8,10,2010000
+Kathmandu,Tarakeshwar,South,2.5,10,2530000
+Kathmandu,Tokha,North-East,12,40,4370000
+Kathmandu,Kirtipur,East,3.5,20,3750000
+Kathmandu,Tokha,South-East,8,26,3950000
+Kathmandu,Nagarjun,North,10,16,2690000
+Kathmandu,Budhanilkantha,North-East,16,8,4090000
+Kathmandu,Budhanilkantha,South,5,10,3990000
+Kathmandu,Tokha,East,3,10,3530000
+Kathmandu,Kirtipur,East,10,13,3300000
+Kathmandu,Nagarjun,South-East,8,26,3650000
+Kathmandu,Tokha,North,32,20,3570000
+Kathmandu,Nagarjun,North-East,10,13,3120000
+Kathmandu,Budhanilkantha,North,8,20,4050000
+Kathmandu,Tokha,East,8,8,3320000
+Kathmandu,Budhanilkantha,North-East,4,13,4340000
+Kathmandu,Budhanilkantha,East,12,16,4230000
+Kathmandu,Kirtipur,South,8,20,3640000
+Kathmandu,Tokha,South-East,6,16,3560000
+Kathmandu,Tarakeshwar,South-East,4,20,3150000
+Kathmandu,Gokarneshwor,South,8,10,3150000
+Kathmandu,Budhanilkantha,South,3.5,10,4140000
+Kathmandu,Kirtipur,North-East,4,20,4210000
+Lalitpur,Godawari,West,4.25,20,3000000
+Lalitpur,Mahalaxmi,North,3,13,3600000
+Lalitpur,Mahalaxmi,South,3,13,3350000
+Lalitpur,Mahalaxmi,North,4,26,4100000
+Lalitpur,Mahalaxmi,South,3,13,3690000
+Lalitpur,Godawari,North-East,3.5,20,3150000
+Lalitpur,Mahalaxmi,West,2.5,40,5140000
+Lalitpur,Mahalaxmi,North,16,16,3150000
+Lalitpur,Mahalaxmi,West,12,10,3150000
+Lalitpur,Godawari,West,5,20,2910000
+Lalitpur,Godawari,West,6,16,2420000
+Lalitpur,Godawari,North,5,40,3350000
+Lalitpur,Godawari,North,10,13,2300000
+Lalitpur,Mahalaxmi,North-East,10,13,3010000
+Lalitpur,Godawari,North-East,10,13,2750000
+Lalitpur,Godawari,North,32,13,2320000
+Lalitpur,Mahalaxmi,North,8,10,3150000
+Lalitpur,Mahalaxmi,South,10,40,4490000
+Lalitpur,Godawari,East,16,13,2210000
+Lalitpur,Godawari,South,12,40,3370000
+Lalitpur,Godawari,South,4,10,2480000
+Lalitpur,Mahalaxmi,North-East,5,20,3650000
+Lalitpur,Godawari,South-East,4,8,2860000
+Lalitpur,Mahalaxmi,South,3,26,4200000
+Lalitpur,Mahalaxmi,West,5,26,4130000
+Lalitpur,Godawari,South,4,20,3060000
+Lalitpur,Mahalaxmi,East,4,26,4820000
+Lalitpur,Mahalaxmi,East,2.5,10,4000000
+Lalitpur,Mahalaxmi,West,8,13,3220000
+Lalitpur,Godawari,South,32,8,2050000
+Lalitpur,Godawari,East,8,13,2720000
+Lalitpur,Mahalaxmi,North,2.5,8,3330000
+Lalitpur,Mahalaxmi,East,32,40,4310000
+Lalitpur,Mahalaxmi,North-East,6,26,3620000
+Lalitpur,Mahalaxmi,West,32,20,3190000
+Lalitpur,Godawari,East,4,13,2890000
+Lalitpur,Mahalaxmi,South-East,12,13,3570000
+Lalitpur,Mahalaxmi,South,5,26,4180000
+Lalitpur,Godawari,West,3,40,3580000
+Lalitpur,Godawari,North-East,5,13,2840000
+Lalitpur,Godawari,East,4,40,3550000
+Lalitpur,Godawari,North-East,16,40,3060000
+Lalitpur,Mahalaxmi,East,16,13,2980000
+Lalitpur,Mahalaxmi,East,6,20,4120000
+Lalitpur,Mahalaxmi,East,8,10,3220000
+Lalitpur,Mahalaxmi,South,2.5,13,4150000
+Lalitpur,Godawari,South-East,2.5,20,2840000
+Lalitpur,Mahalaxmi,South,3,20,3870000
+Lalitpur,Mahalaxmi,West,10,8,2690000
+Lalitpur,Godawari,South-East,5,20,2650000
+Lalitpur,Godawari,East,8,10,2790000
+Lalitpur,Godawari,South,10,20,2940000
+Lalitpur,Mahalaxmi,North-East,12,26,3730000
+Lalitpur,Godawari,South-East,12,10,2500000
+Lalitpur,Godawari,South-East,10,16,2380000
+Lalitpur,Godawari,North-East,5,16,2630000
+Lalitpur,Mahalaxmi,South-East,2.5,16,3690000
+Lalitpur,Godawari,East,12,13,2670000
+Lalitpur,Mahalaxmi,East,2.5,16,4350000
+Lalitpur,Godawari,North-East,3,16,3250000
+Lalitpur,Mahalaxmi,South,3,26,4820000
+Lalitpur,Mahalaxmi,South,10,26,3590000
+Lalitpur,Mahalaxmi,North,8,20,3120000
+Lalitpur,Mahalaxmi,West,4,16,3740000
+Lalitpur,Mahalaxmi,North,4,10,3490000
+Lalitpur,Mahalaxmi,East,12,10,3060000
+Lalitpur,Mahalaxmi,East,4,26,4160000
+Lalitpur,Godawari,North,10,16,2680000
+Lalitpur,Mahalaxmi,East,4,40,5260000
+Lalitpur,Mahalaxmi,North-East,6,26,3880000
+Lalitpur,Mahalaxmi,North-East,4,16,4170000
+Lalitpur,Mahalaxmi,North,32,10,2590000
+Lalitpur,Mahalaxmi,West,5,26,3700000
+Lalitpur,Mahalaxmi,South,12,40,4430000
+Lalitpur,Mahalaxmi,West,6,20,3760000
+Lalitpur,Mahalaxmi,South,32,10,2840000
+Lalitpur,Godawari,West,5,10,2170000
+Lalitpur,Godawari,South,32,20,2160000
+Lalitpur,Godawari,North-East,16,40,3520000
+Lalitpur,Godawari,North-East,32,40,2840000
+Lalitpur,Mahalaxmi,South,6,13,3680000
+Lalitpur,Mahalaxmi,North,8,10,3380000
+Lalitpur,Mahalaxmi,South-East,3,20,4450000
+Lalitpur,Godawari,South,3,20,3310000
+Lalitpur,Mahalaxmi,East,4,8,3970000
+Lalitpur,Godawari,South-East,12,13,2780000
+Lalitpur,Mahalaxmi,West,8,8,3030000
+Bhaktapur,Suryabinayak,West,3.5,13,2530000
+Bhaktapur,Suryabinayak,East,4,20,2870000
+Bhaktapur,Suryabinayak,West,6,20,2270000
+Bhaktapur,"Madhyapur Thimi",South-East,5,10,2380000
+Bhaktapur,Changunarayan,East,4,16,2100000
+Bhaktapur,Suryabinayak,East,4,13,2920000
+Bhaktapur,Suryabinayak,North-East,4,26,3290000
+Bhaktapur,Suryabinayak,North-East,3,8,2720000
+Bhaktapur,Changunarayan,West,5,20,2040000
+Bhaktapur,Suryabinayak,West,2.5,16,2330000
+Chitwan,Ratnanagar,North,5,13,570000
+Chitwan,Bharatpur,East,16,10,660000
+Chitwan,Ratnanagar,North-East,6,16,550000
+Chitwan,Bharatpur,East,3.5,10,830000
+Chitwan,Ratnanagar,North-East,10,16,470000
+Chitwan,Ratnanagar,North,4,8,530000
+Chitwan,Ratnanagar,West,6,13,470000
+Chitwan,Bharatpur,South-East,3.5,20,1000000
+Chitwan,Bharatpur,West,16,8,610000
+Chitwan,Ratnanagar,South,6,13,590000
+Chitwan,Bharatpur,North-East,12,26,910000
+Chitwan,Ratnanagar,North-East,16,26,550000
+Chitwan,Bharatpur,West,5,20,840000
+Chitwan,Bharatpur,East,3.5,10,720000
+Chitwan,Bharatpur,South-East,5,20,850000
+Chitwan,Ratnanagar,South,12,16,530000
+Chitwan,Bharatpur,North-East,32,20,640000
+Chitwan,Ratnanagar,East,8,20,550000
+Chitwan,Bharatpur,South-East,4,13,860000
+Chitwan,Bharatpur,South,5,40,1140000
+Chitwan,Bharatpur,North-East,5,10,780000
+Chitwan,Ratnanagar,South-East,8,40,650000
+Chitwan,Bharatpur,North,3.5,8,700000
+Chitwan,Ratnanagar,East,3,13,640000
+Kaski,"Pokhara Metropolitan City",East,3,13,1310000
+Kaski,"Pokhara Metropolitan City",East,4,20,1670000
+Kaski,"Pokhara Metropolitan City",South,3,20,1680000
+Kaski,"Pokhara Metropolitan City",East,32,20,1320000
+Kaski,"Pokhara Metropolitan City",West,5,40,1510000
+Kaski,"Pokhara Metropolitan City",West,32,26,1220000
+Kaski,"Pokhara Metropolitan City",North-East,12,13,1100000
+Kaski,"Pokhara Metropolitan City",South-East,3,13,1470000
+Kaski,"Pokhara Metropolitan City",East,8,16,1270000
+Kaski,"Pokhara Metropolitan City",West,5,8,1120000
+Kaski,"Pokhara Metropolitan City",South-East,12,40,1770000
+Kaski,"Pokhara Metropolitan City",South,10,26,1500000
+Kaski,"Pokhara Metropolitan City",South-East,8,20,1270000
+Kaski,"Pokhara Metropolitan City",South-East,3,40,2060000
+Kathmandu,Kirtipur,East,3,13,4200000
+Kathmandu,Gokarneshwor,North-East,12,8,2790000
+Kathmandu,Chandragiri,West,8,20,2760000
+Kathmandu,Chandragiri,West,3,40,3230000
+Kathmandu,Nagarjun,East,3,13,3160000
+Kathmandu,Kirtipur,North-East,4,10,3840000
+Kathmandu,Budhanilkantha,West,5,16,4900000
+Kathmandu,Nagarjun,South-East,3.5,26,3850000
+Kathmandu,Tokha,West,12,40,4620000
+Kathmandu,Tokha,South-East,6,13,3760000
+Kathmandu,Nagarjun,West,4,16,3060000
+Kathmandu,Tokha,South,3,8,3460000
+Kathmandu,Tokha,North-East,32,8,2870000
+Kathmandu,Tarakeshwar,South,4,26,3350000
+Kathmandu,Nagarjun,North-East,3,20,3730000
+Kathmandu,Nagarjun,East,16,20,2770000
+Lalitpur,Godawari,South-East,5,16,2840000
+Lalitpur,Godawari,North-East,3.5,10,2490000
+Lalitpur,Mahalaxmi,East,16,16,3130000
+Lalitpur,Godawari,South,4,40,3410000
+Lalitpur,Mahalaxmi,North-East,16,40,4060000
+Lalitpur,Mahalaxmi,North,5,8,2930000
+Lalitpur,Mahalaxmi,East,8,20,4010000
+Lalitpur,Mahalaxmi,North,5,20,3560000
+Lalitpur,Godawari,South,4,26,2890000
+Lalitpur,Mahalaxmi,East,16,26,4000000
+Lalitpur,Mahalaxmi,North,3,40,5220000

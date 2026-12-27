@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import useCountdown from "@/hooks/useCountdown";
-import { getErrors } from "@/lib/featureApi";
+import { getErrors } from "@/lib/api";
 import { requestResetCode, verifyResetCode } from "@/lib/passwordReset";
 import { OTP_LENGTH, RESEND_SECONDS, maskEmail } from "@/lib/verification";
 import Alert from "@/components/ui/Alert";

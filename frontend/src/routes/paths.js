@@ -22,6 +22,8 @@ export const PATHS = {
     dashboard: "/seller/dashboard",
     listings: "/seller/listings",
     newListing: "/seller/listings/new",
+    documents: "/seller/listings/documents",
+    manageDocuments: (id) => `/seller/listings/${id}/documents`,
     inquiries: "/seller/inquiries",
     demands: "/seller/demands",
     store: "/seller/store",

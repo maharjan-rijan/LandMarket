@@ -160,7 +160,19 @@ export default function SellerListings() {
                       <StatusBadge status={l.status} />
                     </td>
                     <td>
-                      <DropdownMenu label="Actions" items={rowActions(l)} />
+                      <div
+                        className="flex items-center gap-3"
+                        style={{ whiteSpace: "nowrap" }}
+                      >
+                        <Link
+                          to={PATHS.seller.manageDocuments(l.id)}
+                          className="link text-sm"
+                          aria-label={`Documents for ${l.title}`}
+                        >
+                          Documents
+                        </Link>
+                        <DropdownMenu label="Actions" items={rowActions(l)} />
+                      </div>
                     </td>
                   </tr>
                 ))}

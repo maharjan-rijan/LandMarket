@@ -15,6 +15,8 @@ import SaveButton from "@/components/land/SaveButton";
 import StatusBadge from "@/components/land/StatusBadge";
 import Loader from "@/components/common/Loader";
 import NotFound from "@/pages/public/NotFound";
+import SimilarLands from "@/components/SimilarLands";
+import DocumentAccess from "@/components/land/DocumentAccess";
 
 export default function LandDetail() {
   const { id } = useParams();
@@ -22,17 +24,19 @@ export default function LandDetail() {
   const land = getLand(id);
 
   // The list endpoints leave out the ownership record, so load this land in full.
-  const [checked, setChecked] = useState(false);
+  // Remember which id was loaded, so moving to another land doesn't flash "not found".
+  const [checkedId, setCheckedId] = useState(null);
   useEffect(() => {
     let live = true;
-    setChecked(false);
-    fetchLand(id).finally(() => live && setChecked(true));
+    window.scrollTo(0, 0);
+    setCheckedId(null);
+    fetchLand(id).finally(() => live && setCheckedId(id));
     return () => {
       live = false;
     };
   }, [id, fetchLand]);
 
-  if (!land) return checked ? <NotFound /> : <Loader />;
+  if (!land) return checkedId === id ? <NotFound /> : <Loader />;
 
   const vendor = getVendor(land.vendorId);
   const available = land.status === "active";
@@ -48,6 +52,7 @@ export default function LandDetail() {
           <div className="sheet" style={{ overflow: "hidden" }}>
             <div className="plot-sheet" style={{ aspectRatio: "16 / 9" }}>
               <PlotShape
+                key={land.id}
                 seed={land.id}
                 areaAana={land.areaAana}
                 roadFt={land.roadFt}
@@ -122,7 +127,7 @@ export default function LandDetail() {
               className="mt-3 flex flex-wrap gap-2"
               style={{ listStyle: "none", padding: 0, margin: "0.75rem 0 0" }}
             >
-              {land.documents.map((d) => (
+              {(land.documents ?? []).map((d) => (
                 <li key={d}>
                   <Badge tone="green">
                     <CheckIcon size={14} /> {d}
@@ -153,7 +158,7 @@ export default function LandDetail() {
             <PriceTag land={land} />
             {available ? (
               <>
-                <InquiryForm land={land} />
+                <InquiryForm key={land.id} land={land} />
                 <SaveButton landId={land.id} variant="button" />
               </>
             ) : (
@@ -163,6 +168,9 @@ export default function LandDetail() {
               </Alert>
             )}
           </div>
+
+          {/* shows only for logged-in buyers */}
+          {available && <DocumentAccess key={land.id} landId={land.id} />}
 
           {vendor && (
             <div className="sheet sheet-pad">
@@ -192,6 +200,10 @@ export default function LandDetail() {
             </div>
           )}
         </aside>
+      </div>
+
+      <div className="mt-8">
+        <SimilarLands landId={land.id} />
       </div>
     </div>
   );

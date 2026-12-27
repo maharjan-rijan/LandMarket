@@ -1,8 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api;
 
 use App\Models\{Listing, LandDocument, OwnershipRecord, User};
+
+use App\Http\Controllers\Controller;
 use App\Services\OwnershipLedger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { api } from "@/lib/api";
+import { api } from "@/lib/featureApi";
 import { formatNpr } from "@/lib/format";
 
 export default function PriceEstimate({

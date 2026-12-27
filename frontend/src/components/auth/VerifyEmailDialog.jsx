@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { getErrors } from "@/lib/featureApi";
+import { getErrors } from "@/lib/api";
 import {
   OTP_LENGTH,
   RESEND_SECONDS,
